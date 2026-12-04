@@ -277,6 +277,16 @@ Do not fabricate quotations, historical anecdotes, citations, theorem names, or 
 
 When there are multiple conventions in the literature, choose one, state it, and use it consistently.
 
+## References and Citations
+
+Cite sources with footnotes `[^n]`. The footnote text carries the full reference: author, title, venue, year, and a link to arXiv, DOI, or the publisher when one exists.
+
+Use one citation convention across the site. When the literature offers multiple conventions, choose one and state it.
+
+Take references from the material when the author provides them. Verify nontrivial technical facts, theorem statements, attribution, and historical claims against reliable sources, and fill gaps in the reference list. Never fabricate citations. Flag any claim that cannot be sourced before publication. Do not publish unsourced claims as established fact.
+
+Footnotes convert directly to LaTeX footnotes and bibliography entries when the material becomes a book, so keep the web convention convertible.
+
 ## Final Quality Check for Every Page
 
 Before considering a page complete, verify that:
@@ -287,6 +297,8 @@ Before considering a page complete, verify that:
 - code supports the argument;
 - notation is consistent across the site;
 - important claims are justified;
+- every nontrivial claim is sourced or flagged;
+- footnote citations are complete and formatted consistently;
 - examples do not substitute for proofs;
 - the page returns to its opening problem when appropriate;
 - the connection to the site's central thesis is visible;
