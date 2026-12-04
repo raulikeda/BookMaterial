@@ -15,7 +15,10 @@ nav = [
   { "Computational Thinking" = "computational-thinking/index.md" },
   { "Functional Programming" = "functional-programming/index.md" },
   { "Computability" = "computability/index.md" },
-  { "Abstract Algebra" = "abstract-algebra/index.md" },
+  { "Abstract Algebra" = [
+      { "Overview" = "abstract-algebra/index.md" },
+      { "From Tests to Theorems" = "abstract-algebra/from-tests-to-theorems.md" },
+    ] },
   { "Blockchain" = "blockchain/index.md" },
   { "Compiler" = "compiler/index.md" },
 ]
