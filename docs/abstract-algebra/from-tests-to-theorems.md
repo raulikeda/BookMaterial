@@ -4,8 +4,6 @@ icon: lucide/gavel
 
 # From Tests to Theorems
 
-## The question students ask
-
 Every week a student poses some version of the same question: is computer science still worth studying when AI writes code? The question contains a false premise. It assumes the programmer's job was typing code. It never was. Typing was always the cheap part. What was expensive was deciding what to build, decomposing the problem, noticing that something is subtly wrong, and answering for the consequences. AI did not eliminate the programmer. It eliminated the routine part of the job and exposed what the profession actually consisted of.
 
 The thesis of this page: the scarce skill is no longer writing code but stating what must be true. The algebra that makes such statements precise is the subject of this section.
