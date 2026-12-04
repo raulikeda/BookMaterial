@@ -1,7 +1,7 @@
 [project]
 site_url = "https://raulikeda.github.io/BookMaterial/"
 site_name = "BookMaterial"
-# site_description = "Your project description"
+site_description = "Thoughts on advanced subjects from the courses I teach"
 site_author = "Raul Ikeda"
 
 copyright = "Copyright &copy; 2026 Raul Ikeda. Licensed under CC BY-NC-ND 4.0."
@@ -11,8 +11,13 @@ repo_name = "raulikeda/BookMaterial"
 edit_uri = "edit/main/docs/"
 
 nav = [
-  { "Get started" = "index.md" },
-  { "Markdown in 5min" = "markdown.md" },
+  { "Home" = "index.md" },
+  { "Computational Thinking" = "computational-thinking/index.md" },
+  { "Functional Programming" = "functional-programming/index.md" },
+  { "Computability" = "computability/index.md" },
+  { "Abstract Algebra" = "abstract-algebra/index.md" },
+  { "Blockchain" = "blockchain/index.md" },
+  { "Compiler" = "compiler/index.md" },
 ]
 
 # extra_css = ["stylesheets/extra.css"]
