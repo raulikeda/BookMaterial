@@ -1,0 +1,1684 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Thoughts on advanced subjects from the courses I teach">
+      
+      
+        <meta name="author" content="Raul Ikeda">
+      
+      
+        <link rel="canonical" href="https://raulikeda.github.io/BookMaterial/abstract-algebra/from-tests-to-theorems/">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../blockchain/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>From Tests to Theorems - BookMaterial</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="BookMaterial" class="md-header__button md-logo" aria-label="BookMaterial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BookMaterial
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              From Tests to Theorems
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/raulikeda/BookMaterial" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    raulikeda/BookMaterial
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BookMaterial" class="md-nav__button md-logo" aria-label="BookMaterial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    BookMaterial
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/raulikeda/BookMaterial" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    raulikeda/BookMaterial
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../computational-thinking/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-brain" viewBox="0 0 24 24"><path d="M12 18V5M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294"/><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.465"/><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Computational Thinking
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../functional-programming/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-lambda" viewBox="0 0 24 24"><path d="M11.38 10 5 20M19 18a2 2 0 0 1-2 2c-4.87-.003-5.052-16-10-16a2 2 0 0 0-2 2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Functional Programming
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../computability/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-infinity" viewBox="0 0 24 24"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Computability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Abstract Algebra
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Abstract Algebra
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-gavel" viewBox="0 0 24 24"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381M16 16l6-6M21.5 10.5l-8-8M8 8l6-6M8.5 7.5l8 8"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  From Tests to Theorems
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-gavel" viewBox="0 0 24 24"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381M16 16l6-6M21.5 10.5l-8-8M8 8l6-6M8.5 7.5l8 8"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  From Tests to Theorems
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-machines-now-do-well" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What machines now do well
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#three-levels-of-confidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Three levels of confidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-certificate-asymmetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The certificate asymmetry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-object-three-faces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One object, three faces
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-wrong-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The wrong theorem
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtering-and-aggregation-as-algebra" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Filtering and aggregation as algebra
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structures-missing-from-mainstream-languages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structures missing from mainstream languages
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structures missing from mainstream languages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-algorithm-three-semirings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One algorithm, three semirings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-simple-update-is-correct" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When the simple update is correct
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-you-can-write-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What you can write today
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-means-for-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What this means for you
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exercises
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercises">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#level-1-foundations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Level 1 - Foundations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-2-application-and-reasoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Level 2 - Application and Reasoning
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-3-challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Level 3 - Challenge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blockchain/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-blocks" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect width="8" height="8" x="14" y="2" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Blockchain
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compiler/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-terminal" viewBox="0 0 24 24"><path d="M12 19h8M4 17l6-6-6-6"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Compiler
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-machines-now-do-well" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What machines now do well
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#three-levels-of-confidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Three levels of confidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-certificate-asymmetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The certificate asymmetry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-object-three-faces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One object, three faces
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-wrong-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The wrong theorem
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtering-and-aggregation-as-algebra" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Filtering and aggregation as algebra
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structures-missing-from-mainstream-languages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structures missing from mainstream languages
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structures missing from mainstream languages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-algorithm-three-semirings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One algorithm, three semirings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-simple-update-is-correct" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When the simple update is correct
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-you-can-write-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What you can write today
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-means-for-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What this means for you
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exercises
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercises">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#level-1-foundations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Level 1 - Foundations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-2-application-and-reasoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Level 2 - Application and Reasoning
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-3-challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Level 3 - Challenge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Abstract Algebra
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="from-tests-to-theorems">From Tests to Theorems<a class="headerlink" href="#from-tests-to-theorems" title="Permanent link">&para;</a></h1>
+<p>Every week a student poses some version of the same question: is computer science still worth studying when AI writes code? The question contains a false premise. It assumes the programmer's job was typing code. It never was. Typing was always the cheap part. What was expensive was deciding what to build, decomposing the problem, noticing that something is subtly wrong, and answering for the consequences. AI did not eliminate the programmer. It eliminated the routine part of the job and exposed what the profession actually consisted of.</p>
+<p>The thesis of this page: the scarce skill is no longer writing code but stating what must be true. The algebra that makes such statements precise is the subject of this section.</p>
+<h2 id="what-machines-now-do-well">What machines now do well<a class="headerlink" href="#what-machines-now-do-well" title="Permanent link">&para;</a></h2>
+<p>CRUD applications, REST endpoints, sign-up forms, ETL scripts, happy-path unit tests. All of this is highly regular text with millions of public examples and shallow semantics. Correctness can be checked by inspection or a handful of tests. Language models learn this material quickly.</p>
+<p>There is an irony here. Code is formal, unambiguous, and checkable. That makes it hard for humans to produce at scale and easy for a statistical machine trained on public repositories. What remains hard is what was never written down: the intent, the domain, and the conditions under which a system is worth anything. As the marginal cost of code approaches zero, the bottleneck migrates from production to specification and verification.</p>
+<h2 id="three-levels-of-confidence">Three levels of confidence<a class="headerlink" href="#three-levels-of-confidence" title="Permanent link">&para;</a></h2>
+<p>Dijkstra stated the limit of testing in 1972: testing shows the presence of bugs but never their absence.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> The remark still organizes how software is built. Most engineering runs on belief. You implement a structure, run a few tests, and assume the properties hold.</p>
+<p>Consider a sorting function. Three statements about it differ in what they establish:</p>
+<ol>
+<li>An example test asserts that <code>sort([3, 1, 2])</code> returns <code>[1, 2, 3]</code>. It checks one point of an infinite space.</li>
+<li>A property test, in the style of QuickCheck<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> or Hypothesis<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>, asserts that the output is sorted and is a permutation of the input for many random lists. It checks a sample with good statistical coverage.</li>
+<li>A proof asserts that for every list, the output is sorted and is a permutation of the input. It checks the entire universal quantifier.</li>
+</ol>
+<p>Formally, the specification is a proposition from First Order Logic:</p>
+<div class="arithmatex">\[\forall\, xs : \mathrm{List}\ \alpha,\quad \mathrm{Sorted}(\mathrm{sort}\ xs) \;\wedge\; \mathrm{Perm}(\mathrm{sort}\ xs)\ xs\]</div>
+<p>Level 3 was impractical for almost all software because of cost. The verification of the seL4 microkernel consumed years of expert effort, and the resulting Isabelle/HOL development dwarfed the kernel source it verified.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> That cost is what AI is now bringing down.</p>
+<h2 id="the-certificate-asymmetry">The certificate asymmetry<a class="headerlink" href="#the-certificate-asymmetry" title="Permanent link">&para;</a></h2>
+<p>Finding a proof is hard. Checking a proof is easy. This is the same asymmetry that defines the class NP: a witness may be expensive to produce but cheap to verify.</p>
+<p>This changes the relationship with AI. A model can hallucinate, explore wrong paths, and burn hours of compute. None of that matters if the output arrives with a certificate that a small trusted checker accepts or rejects mechanically. Trust in the whole system then reduces to trust in the kernel. This is the criterion de Bruijn applied when he designed Automath: the trusted core should be small enough to check by hand.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>The idea has a history:</p>
+<ul>
+<li>Proof-carrying code sends a binary together with a proof that it respects a safety policy. The consumer checks the proof instead of trusting the producer.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></li>
+<li>Certifying algorithms return a result together with a witness. A bipartiteness algorithm returns either a 2-colouring or an odd cycle, and checking either one takes linear time.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></li>
+<li>Hoare logic provides the bridge to imperative code. A triple <span class="arithmatex">\(\{P\}\ C\ \{Q\}\)</span> states that if <span class="arithmatex">\(P\)</span> holds before <span class="arithmatex">\(C\)</span>, then <span class="arithmatex">\(Q\)</span> holds after.<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></li>
+</ul>
+<p>The loop rule shows where the difficulty lives:</p>
+<div class="arithmatex">\[\frac{\{I \wedge b\}\ C\ \{I\}}{\{I\}\ \mathbf{while}\ b\ \mathbf{do}\ C\ \{I \wedge \neg b\}}\]</div>
+<p>A checker can apply the rule on its own. What it cannot do is invent the invariant <span class="arithmatex">\(I\)</span>. Verifiers such as Dafny<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup> and Nagini<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup>, together with Why3, compute weakest preconditions, generate verification conditions, and discharge them with SMT solvers such as Z3 and CVC5. Invariant search and auxiliary lemmas were the drudgery that made formal verification impractical at scale. This is the kind of search that language models are getting good at. DeepMind's AlphaProof reached silver-medal level at the International Mathematical Olympiad by proving statements in Lean.<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup></p>
+<h2 id="one-object-three-faces">One object, three faces<a class="headerlink" href="#one-object-three-faces" title="Permanent link">&para;</a></h2>
+<p>The bridge between writing programs and proving theorems is not a metaphor. It is an exact correspondence with a three-step history. Curry's work on combinatory logic in the 1930s treated the types of his systems as formulas of an implicational logic.<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup> Howard made the correspondence explicit: propositions are types and proofs are programs, in a manuscript from 1969 that was published in 1980.<sup id="fnref:13"><a class="footnote-ref" href="#fn:13">13</a></sup> Lambek connected the typed lambda calculus to cartesian closed categories in the early 1970s, showing that such categories compute exactly what the calculus denotes.<sup id="fnref:14"><a class="footnote-ref" href="#fn:14">14</a></sup> Three faces of the same object:</p>
+<table>
+<thead>
+<tr>
+<th>Logic</th>
+<th>Type theory</th>
+<th>Category theory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proposition <span class="arithmatex">\(A\)</span></td>
+<td>Type <span class="arithmatex">\(A\)</span></td>
+<td>Object <span class="arithmatex">\(A\)</span></td>
+</tr>
+<tr>
+<td>Proof of <span class="arithmatex">\(A\)</span></td>
+<td>Term <span class="arithmatex">\(a : A\)</span></td>
+<td>Morphism <span class="arithmatex">\(1 \to A\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(A \land B\)</span></td>
+<td>Product <span class="arithmatex">\(A \times B\)</span></td>
+<td>Categorical product</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(A \lor B\)</span></td>
+<td>Sum <span class="arithmatex">\(A + B\)</span></td>
+<td>Coproduct</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(A \to B\)</span></td>
+<td>Function type <span class="arithmatex">\(A \to B\)</span></td>
+<td>Exponential <span class="arithmatex">\(B^A\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\bot\)</span></td>
+<td>Empty type</td>
+<td>Initial object</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\forall x.\, P(x)\)</span></td>
+<td>Dependent type <span class="arithmatex">\(\Pi\)</span></td>
+<td>Right adjoint to pullback</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\exists x.\, P(x)\)</span></td>
+<td>Dependent type <span class="arithmatex">\(\Sigma\)</span></td>
+<td>Left adjoint to pullback</td>
+</tr>
+<tr>
+<td>Proof normalization</td>
+<td><span class="arithmatex">\(\beta\)</span>-reduction</td>
+<td>Composition equations</td>
+</tr>
+</tbody>
+</table>
+<p>In Lean 4,<sup id="fnref:15"><a class="footnote-ref" href="#fn:15">15</a></sup> the proof that conjunction commutes and the function that swaps the components of a pair are the same term:</p>
+<div class="language-lean highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">and_swap</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">:=</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="o">⟨</span><span class="n">hp</span><span class="o">,</span><span class="w"> </span><span class="n">hq</span><span class="o">⟩</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">⟨</span><span class="n">hq</span><span class="o">,</span><span class="w"> </span><span class="n">hp</span><span class="o">⟩</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kd">def</span><span class="w"> </span><span class="n">swap</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="n">β</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">×</span><span class="w"> </span><span class="n">β</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">β</span><span class="w"> </span><span class="bp">×</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="o">:=</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="o">⟨</span><span class="n">a</span><span class="o">,</span><span class="w"> </span><span class="n">b</span><span class="o">⟩</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">⟨</span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">a</span><span class="o">⟩</span>
+</span></code></pre></div>
+<p>Only the universe changes, from <code>Prop</code> to <code>Type</code>. Read categorically, both are instances of the symmetry <span class="arithmatex">\(A \times B \to B \times A\)</span> that every cartesian closed category provides.</p>
+<p>With dependent types, the specification moves into the signature:</p>
+<div class="language-lean highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">-- signature sketch, requires Mathlib</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">-- def sort (xs : List Nat) :</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">--     { ys : List Nat // List.Sorted (· ≤ ·) ys ∧ List.Perm ys xs }</span>
+</span></code></pre></div>
+<p>Any implementation the kernel accepts against such a type is correct by construction. Correctness becomes a property the checker enforces, not a property tests sample. There is no test suite to write.</p>
+<h2 id="the-wrong-theorem">The wrong theorem<a class="headerlink" href="#the-wrong-theorem" title="Permanent link">&para;</a></h2>
+<p>Put the pieces together. AI produces the code and searches for the proof. The kernel checks it. What is left for the human is the one step neither can do for them: saying what must be true.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Engineer today</th>
+<th>Theorem architect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main artifact</td>
+<td>Code</td>
+<td>Specification</td>
+</tr>
+<tr>
+<td>Guarantee</td>
+<td>Tests, review, belief</td>
+<td>Kernel-checked proof</td>
+</tr>
+<tr>
+<td>Abstraction</td>
+<td>Classes, services, APIs</td>
+<td>Types, laws, algebraic structures</td>
+</tr>
+<tr>
+<td>Role of AI</td>
+<td>Autocomplete</td>
+<td>Implementation and proof search</td>
+</tr>
+<tr>
+<td>Typical error</td>
+<td>Bug in the implementation</td>
+<td>Wrong theorem</td>
+</tr>
+</tbody>
+</table>
+<p>The last row matters most. A perfect proof of a wrong theorem is still a wrong system. Suppose sorting is specified with sortedness alone and the permutation clause is forgotten. A function that always returns the empty list satisfies the specification, and the checker accepts it without complaint.</p>
+<div class="language-lean highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">SortedOn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">True</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">xs</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">y</span><span class="o">)</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">SortedOn</span><span class="w"> </span><span class="n">xs</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1">-- satisfies the weak specification, for every input</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="kd">def</span><span class="w"> </span><span class="n">badSort</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">//</span><span class="w"> </span><span class="n">SortedOn</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="o">:=</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="o">⟨[],</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span><span class="w"> </span><span class="o">[</span><span class="n">SortedOn</span><span class="o">]⟩</span>
+</span></code></pre></div>
+<p>The checker will not catch that. Nobody will, except someone who understands the problem. The scarce skill stops being programming and becomes specifying well: seeing the edge cases, knowing what to hide behind an abstraction, choosing the right mathematical structure, and not forgetting the clause that rules out cheating.</p>
+<h2 id="filtering-and-aggregation-as-algebra">Filtering and aggregation as algebra<a class="headerlink" href="#filtering-and-aggregation-as-algebra" title="Permanent link">&para;</a></h2>
+<p>Take the most mundane task in data analysis: filter rows and aggregate a metric. In today's vocabulary it is a chain like <code>df[df.active].value.sum()</code>. In the theorem architect's vocabulary it is two structures with laws.</p>
+<p>Filtering is a monoid homomorphism. Filtering a concatenation is the same as concatenating the filters:</p>
+<div class="arithmatex">\[\mathrm{filter}\ p\ (xs \mathbin{+\!\!+} ys) = \mathrm{filter}\ p\ xs \mathbin{+\!\!+} \mathrm{filter}\ p\ ys\]</div>
+<p>Aggregation is a monoid homomorphism from lists into a monoid <span class="arithmatex">\((M, \oplus, e)\)</span>:</p>
+<div class="arithmatex">\[h([\,]) = e \qquad h(xs \mathbin{+\!\!+} ys) = h(xs) \oplus h(ys)\]</div>
+<p>That law is what lets you split data into a thousand partitions, aggregate each one on a different node, and combine the partial results under any grouping. MapReduce, Spark, and SQL optimizers work because it holds.<sup id="fnref:16"><a class="footnote-ref" href="#fn:16">16</a></sup> The mean is not a monoid operation, but the pair (sum, count) is, and the mean falls out at the end.</p>
+<p>Now the detail that separates belief from guarantee: floating-point addition is not associative. In Python, <code>(0.1 + 0.2) + 0.3</code> evaluates to <code>0.6000000000000001</code> while <code>0.1 + (0.2 + 0.3)</code> evaluates to <code>0.6</code>. Anyone aggregating floats in parallel and expecting identical results is relying on a law that fails. The specification forces a choice: integers in cents, decimal arithmetic, or an explicitly accepted tolerance.</p>
+<p>In Python you can get close today by combining Hoare-style contracts<sup id="fnref:17"><a class="footnote-ref" href="#fn:17">17</a></sup> with property testing of the algebraic law:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">icontract</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">hypothesis</span><span class="w"> </span><span class="kn">import</span> <span class="n">given</span><span class="p">,</span> <span class="n">strategies</span> <span class="k">as</span> <span class="n">st</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Stats</span><span class="p">:</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">total</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">count</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">combine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="s2">"Stats"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Stats"</span><span class="p">:</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="k">return</span> <span class="n">Stats</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">total</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">total</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">count</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">EMPTY</span> <span class="o">=</span> <span class="n">Stats</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="nd">@icontract</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="k">lambda</span> <span class="n">rows</span><span class="p">:</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">r</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">))</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="nd">@icontract</span><span class="o">.</span><span class="n">ensure</span><span class="p">(</span><span class="k">lambda</span> <span class="n">rows</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">count</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="nd">@icontract</span><span class="o">.</span><span class="n">ensure</span><span class="p">(</span><span class="k">lambda</span> <span class="n">result</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">total</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">aggregate</span><span class="p">(</span><span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Stats</span><span class="p">:</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="n">acc</span> <span class="o">=</span> <span class="n">EMPTY</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>        <span class="n">acc</span> <span class="o">=</span> <span class="n">acc</span><span class="o">.</span><span class="n">combine</span><span class="p">(</span><span class="n">Stats</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>    <span class="k">return</span> <span class="n">acc</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="nd">@given</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">lists</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">9</span><span class="p">)),</span> <span class="n">st</span><span class="o">.</span><span class="n">lists</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">9</span><span class="p">)))</span>
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_homomorphism</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">b</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    <span class="k">assert</span> <span class="n">aggregate</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="n">aggregate</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">combine</span><span class="p">(</span><span class="n">aggregate</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+</span></code></pre></div>
+<p>The division of labor is the point. The body of <code>aggregate</code> is the part a model can generate. The contracts and the homomorphism law are the part a human must state. This is still belief by sampling, not proof: Python's types are not strong enough to carry the theorem. CrossHair analyzes code against contracts through symbolic execution,<sup id="fnref:18"><a class="footnote-ref" href="#fn:18">18</a></sup> and Nagini verifies a subset of the language,<sup id="fnref2:10"><a class="footnote-ref" href="#fn:10">10</a></sup> but the full guarantee requires a proof-capable language such as <code>Lean</code>, <code>Dafny</code>, or <code>F*</code>.</p>
+<p>The direction is visible in standards work. C++ voted contracts (pre, post, contract_assert) into its C++26 draft. After the standard failed an ISO ballot in October 2026, the committee kept contracts in a revised draft, and final approval is still pending.<sup id="fnref:19"><a class="footnote-ref" href="#fn:19">19</a></sup> Python attempted something similar with PEP 316, whose status remains Deferred.<sup id="fnref:20"><a class="footnote-ref" href="#fn:20">20</a></sup> The usual path: an idea is born as a library, matures, and becomes syntax.</p>
+<h2 id="structures-missing-from-mainstream-languages">Structures missing from mainstream languages<a class="headerlink" href="#structures-missing-from-mainstream-languages" title="Permanent link">&para;</a></h2>
+<p>Every major turn in programming absorbed a piece of mathematics: the lambda calculus gave us first-class functions, type theory gave us safety, monads gave us effects. If writing code has become cheap, the bottleneck becomes the vocabulary we use to describe programs. Four structures are mature in mathematics and absent from the grammar of popular languages.</p>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>What it guarantees</th>
+<th>Where it hurts today</th>
+<th>Categorical reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semiring</td>
+<td>One algorithm, many meanings: (𝔹, ∨, ∧) decides reachability, (ℝ ∪ {∞}, min, +) finds shortest paths, (ℕ, +, ×) counts paths in an acyclic graph</td>
+<td>Floyd-Warshall, Viterbi and CYK rewritten by hand for each algebra</td>
+<td>Monoid object in a commutative monoidal category</td>
+</tr>
+<tr>
+<td>Sheaf</td>
+<td>Local data that agree on overlaps glue uniquely into a global state</td>
+<td>Consistency in distributed systems, sensor and database fusion</td>
+<td>Contravariant functor with a gluing axiom</td>
+</tr>
+<tr>
+<td>Operad, cooperad, PROP</td>
+<td>n→1 composition, 1→n decomposition and n→m circuits, independent of plugging order</td>
+<td>Pipelines and components with interfaces checked at runtime</td>
+<td>Multicategories and symmetric monoidal categories</td>
+</tr>
+<tr>
+<td>Galois connection</td>
+<td>Approximation that loses precision but never lies</td>
+<td>Static analysis, abstract interpretation, morphology (erosion and dilation)</td>
+<td>Adjunction between partial orders</td>
+</tr>
+</tbody>
+</table>
+<h3 id="one-algorithm-three-semirings">One algorithm, three semirings<a class="headerlink" href="#one-algorithm-three-semirings" title="Permanent link">&para;</a></h3>
+<p>Imagine a language where a semiring is a declaration the compiler checks, and a block can say which semiring <code>+</code> and <code>*</code> mean inside it.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># hypothetical syntax: this is not valid Python</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">semiring</span> <span class="n">Tropical</span> <span class="n">over</span> <span class="nb">float</span><span class="p">:</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">add</span>  <span class="o">=</span> <span class="nb">min</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">mul</span>  <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">zero</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">one</span>  <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">idempotent</span>                  <span class="c1"># a + a == a, checked when the declaration compiles</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">semiring</span> <span class="n">Boolean</span> <span class="n">over</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="n">add</span>  <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="ow">or</span> <span class="n">b</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="n">mul</span>  <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="ow">and</span> <span class="n">b</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="n">zero</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="n">one</span>  <span class="o">=</span> <span class="kc">True</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="n">idempotent</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="n">semiring</span> <span class="n">Counting</span> <span class="n">over</span> <span class="nb">int</span><span class="p">:</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="n">add</span>  <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    <span class="n">mul</span>  <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="n">zero</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>    <span class="n">one</span>  <span class="o">=</span> <span class="mi">1</span>                    <span class="c1"># not idempotent: 1 + 1 != 1</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="k">def</span><span class="w"> </span><span class="nf">floyd_warshall</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">S</span><span class="p">):</span>
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>    <span class="k">with</span> <span class="n">semiring</span><span class="p">(</span><span class="n">S</span><span class="p">):</span>           <span class="c1"># inside the block: + is S.add, * is S.mul, 0 is S.zero</span>
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>        <span class="n">d</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>        <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>            <span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">]</span> <span class="o">+=</span> <span class="n">w</span>
+</span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span id="__span-4-29"><a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span id="__span-4-30"><a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>                <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span id="__span-4-31"><a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>                    <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">j</span><span class="p">]</span>
+</span><span id="__span-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>    <span class="k">return</span> <span class="n">d</span>
+</span><span id="__span-4-33"><a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>
+</span><span id="__span-4-34"><a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="n">tropical</span> <span class="o">=</span> <span class="n">floyd_warshall</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">)],</span> <span class="n">Tropical</span><span class="p">)</span>
+</span><span id="__span-4-35"><a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="c1"># tropical[0][2] == 5</span>
+</span><span id="__span-4-36"><a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>
+</span><span id="__span-4-37"><a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="n">boolean</span> <span class="o">=</span> <span class="n">floyd_warshall</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">True</span><span class="p">)],</span> <span class="n">Boolean</span><span class="p">)</span>
+</span><span id="__span-4-38"><a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="c1"># boolean[0] == [False, True, True]</span>
+</span><span id="__span-4-39"><a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a>
+</span><span id="__span-4-40"><a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a><span class="n">counting</span> <span class="o">=</span> <span class="n">floyd_warshall</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)],</span> <span class="n">Counting</span><span class="p">)</span>
+</span><span id="__span-4-41"><a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="c1"># counting[0] == [0, 1, 2]</span>
+</span></code></pre></div>
+<p>The weight of a path is the product (⊗) of its edge weights, and <code>d[i][j]</code> ends up as the sum (⊕) of the weights of the paths from <code>i</code> to <code>j</code>. The same three loops find the shortest distance, decide reachability or count paths, depending only on <code>S</code>.</p>
+<p>Notice that <code>d</code> starts at <code>zero</code> everywhere, including the diagonal. The function computes paths with <strong>at least one edge</strong>. That is why <code>boolean[0][0]</code> is <code>False</code>: there is no cycle through vertex 0. The <code>one</code> field is still part of every semiring, because the laws and the correctness condition below need it.</p>
+<p>The <code>with semiring(S)</code> block does two jobs. It rewrites <code>+</code> and <code>*</code> into <code>S.add</code> and <code>S.mul</code> inside its scope, and it refuses to run unless <code>S</code> was declared as a semiring whose laws (associativity, commutativity of ⊕, distributivity, neutral and absorbing elements) have been proved or at least property-tested.</p>
+<h3 id="when-the-simple-update-is-correct">When the simple update is correct<a class="headerlink" href="#when-the-simple-update-is-correct" title="Permanent link">&para;</a></h3>
+<p>The three loops above are not correct for every semiring on every graph. The general update, for an arbitrary closed semiring, has a star in the middle:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>d[i][j] ⊕= d[i][k] ⊗ d[k][k]* ⊗ d[k][j]      where   a* = 1 ⊕ a ⊕ a² ⊕ a³ ⊕ …
+</span></code></pre></div>
+<p>The star accounts for going around cycles through <code>k</code> any number of times. The simple update is the special case <code>d[k][k]* = 1</code>, and that holds exactly when cycles add nothing:</p>
+<blockquote>
+<p><strong>Condition.</strong> For the weight c of every cycle in the graph, 1 ⊕ c = 1.</p>
+</blockquote>
+<p>If 1 ⊕ c = 1, then 1 ⊕ c ⊕ c² = 1 ⊕ c(1 ⊕ c) = 1 ⊕ c = 1, and by induction every partial sum of c* is 1. Instantiated in our three semirings:</p>
+<table>
+<thead>
+<tr>
+<th>Semiring</th>
+<th>1 ⊕ c = 1 means</th>
+<th>So the simple loop is correct when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boolean</td>
+<td><code>True or c == True</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td>Tropical</td>
+<td><code>min(0, c) == 0</code>, that is c ≥ 0</td>
+<td>there is no negative cycle</td>
+</tr>
+<tr>
+<td>Counting</td>
+<td><code>1 + c == 1</code>, that is c = 0</td>
+<td>there is no cycle at all</td>
+</tr>
+</tbody>
+</table>
+<p>When the condition fails, the function does not crash. It returns a wrong answer. With edges 0→1, 1→0 and 1→2, the counting version returns <code>d[0][2] == 2</code>, but there are infinitely many walks from 0 to 2, since you can go around 0↔1 as often as you like. With a negative cycle, the tropical version returns finite distances when the true answer is −∞.</p>
+<p>This is the theorem architect's point in miniature. The condition belongs in the specification, not in a comment:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># hypothetical syntax</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">floyd_warshall</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">requires</span> <span class="n">forall</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cycles</span><span class="p">(</span><span class="n">edges</span><span class="p">):</span> <span class="n">S</span><span class="o">.</span><span class="n">one</span> <span class="o">+</span> <span class="n">weight</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span> <span class="o">==</span> <span class="n">S</span><span class="o">.</span><span class="n">one</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">ensures</span>  <span class="n">forall</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span> <span class="n">result</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="nb">sum</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">weight</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">edges</span><span class="p">)):</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="o">...</span>
+</span></code></pre></div>
+<p>Discharging that <code>requires</code> clause is real work: for the tropical semiring it is negative-cycle detection, which is what Bellman-Ford does. The compiler should demand it before accepting <code>floyd_warshall(n, edges, Counting)</code> on a graph it cannot show to be acyclic.</p>
+<h3 id="what-you-can-write-today">What you can write today<a class="headerlink" href="#what-you-can-write-today" title="Permanent link">&para;</a></h3>
+<p>Python cannot rebind <code>+</code> and <code>*</code> for a block, because an operator's meaning comes from the types of its operands, not from where the code sits. You can still pass the semiring as a value and write the operations by hand:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">TypeVar</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">op</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"T"</span><span class="p">)</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">Semiring</span><span class="p">(</span><span class="n">Generic</span><span class="p">[</span><span class="n">T</span><span class="p">]):</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">add</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">],</span> <span class="n">T</span><span class="p">]</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="n">mul</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">],</span> <span class="n">T</span><span class="p">]</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="n">zero</span><span class="p">:</span> <span class="n">T</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="n">one</span><span class="p">:</span> <span class="n">T</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="n">TROPICAL</span> <span class="o">=</span> <span class="n">Semiring</span><span class="p">(</span><span class="nb">min</span><span class="p">,</span> <span class="n">op</span><span class="o">.</span><span class="n">add</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="n">BOOLEAN</span> <span class="o">=</span> <span class="n">Semiring</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">or_</span><span class="p">,</span> <span class="n">op</span><span class="o">.</span><span class="n">and_</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="n">COUNTING</span> <span class="o">=</span> <span class="n">Semiring</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">add</span><span class="p">,</span> <span class="n">op</span><span class="o">.</span><span class="n">mul</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">floyd_warshall</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">S</span><span class="p">):</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>    <span class="n">d</span> <span class="o">=</span> <span class="p">[[</span><span class="n">S</span><span class="o">.</span><span class="n">zero</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>    <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>        <span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">],</span> <span class="n">w</span><span class="p">)</span>
+</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span id="__span-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span id="__span-7-25"><a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>                <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">mul</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">j</span><span class="p">]))</span>
+</span><span id="__span-7-26"><a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>    <span class="k">return</span> <span class="n">d</span>
+</span><span id="__span-7-27"><a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>
+</span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a><span class="n">tropical</span> <span class="o">=</span> <span class="n">floyd_warshall</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">)],</span> <span class="n">TROPICAL</span><span class="p">)</span>
+</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a><span class="n">boolean</span> <span class="o">=</span> <span class="n">floyd_warshall</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">True</span><span class="p">)],</span> <span class="n">BOOLEAN</span><span class="p">)</span>
+</span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="n">counting</span> <span class="o">=</span> <span class="n">floyd_warshall</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)],</span> <span class="n">COUNTING</span><span class="p">)</span>
+</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a>
+</span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a><span class="k">assert</span> <span class="n">tropical</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="mi">5</span>
+</span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="k">assert</span> <span class="n">boolean</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">]</span>
+</span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="k">assert</span> <span class="n">counting</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</span></code></pre></div>
+<p>It works, and it is the same idea as an OCaml functor receiving a semiring module. What it cannot do is the second job: nothing stops you from building a <code>Semiring</code> whose <code>add</code> is not associative, and nothing checks the cycle condition before the loop runs. In the language we imagined, both would be compile-time obligations.</p>
+<p>All four structures are categorical at bottom. That is not a coincidence. Category theory supplies the common language, and together with type theory it is the natural foundation for the next generation of programming languages. Later pages in this section treat each structure.</p>
+<h2 id="what-this-means-for-you">What this means for you<a class="headerlink" href="#what-this-means-for-you" title="Permanent link">&para;</a></h2>
+<p>If you are a student and this page has left you feeling discouraged, the outlook is favorable and the work is real. Mathematics has become more important, not less. Those who only know syntax compete with AI. Those who know how to specify, decompose, and choose the right structure direct it.</p>
+<p>In practice, this changes what is worth studying:</p>
+<ol>
+<li>Decomposition and abstraction before any language. Break the problem into parts, each with its own contract.</li>
+<li>Reading code with a critical eye before writing it fluently. You need to notice when the AI met the contract in a strange or inefficient way.</li>
+<li>Logic and discrete mathematics as working tools, not a first-semester course to forget.</li>
+<li>Types and contracts from the very first program. Begin every function by asking what must hold before it runs and what must hold after.</li>
+<li>At least one proof assistant, such as Lean, Dafny, or Coq, to experience the difference between a test and a proof.</li>
+</ol>
+<p>The path is not untried. How to Design Programs starts every function with its signature, purpose, and examples.<sup id="fnref:21"><a class="footnote-ref" href="#fn:21">21</a></sup> Leino's Program Proofs develops verified programs alongside their specifications.<sup id="fnref:22"><a class="footnote-ref" href="#fn:22">22</a></sup> Software Foundations does the same in Coq, far more heavily.<sup id="fnref:23"><a class="footnote-ref" href="#fn:23">23</a></sup> What is still missing is an introductory course, in a popular language, that treats the specification as the starting point and the code as its consequence. This section is a draft of one.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>The bottleneck in software has moved. When code is cheap, value concentrates in specification, and the natural form of a specification is a theorem. Example tests, property tests, and proofs differ in what they establish, and dependent types move the specification into the signature so the kernel enforces it. The witness asymmetry that defines NP makes machine-produced proofs viable: finding is hard, checking is easy, and the trusted core stays small. The human contribution is the statement of what must be true, and the algebraic structures, monoids, semirings, sheaves, and adjunctions, are the vocabulary for that statement. A perfect proof of a wrong theorem is still a wrong system, so the scarce skill is specifying well.</p>
+<h2 id="exercises">Exercises<a class="headerlink" href="#exercises" title="Permanent link">&para;</a></h2>
+<h3 id="level-1-foundations">Level 1 - Foundations<a class="headerlink" href="#level-1-foundations" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Verify that <span class="arithmatex">\((\texttt{Stats}, \texttt{combine}, \texttt{EMPTY})\)</span> forms a monoid. Check associativity and identity on small inputs, and state why <code>combine</code> is associative in general.</li>
+<li>Compute the product of two <span class="arithmatex">\(2 \times 2\)</span> matrices over the tropical semiring <span class="arithmatex">\((\mathbb{R} \cup \{\infty\}, \min, +)\)</span> and over the boolean semiring. State what each result means.</li>
+<li>Exhibit concrete floating-point numbers <span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span> such that <span class="arithmatex">\((a + b) + c \neq a + (b + c)\)</span> in IEEE 754 double precision.</li>
+<li>Explain why the mean of a list is not a monoid aggregation while the pair (sum, count) is.</li>
+</ol>
+<h3 id="level-2-application-and-reasoning">Level 2 - Application and Reasoning<a class="headerlink" href="#level-2-application-and-reasoning" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Implement Floyd-Warshall parameterized by a semiring and run it over the boolean, counting, and tropical semirings on the same graph. Explain the difference in the diagonal entries.</li>
+<li>Write a Hypothesis property test for the homomorphism law of an aggregate function you define. Include a floating-point version and identify the representation choice, cents, decimals, or tolerance, that makes the law hold.</li>
+<li>Prove by structural induction that filtering preserves concatenation.</li>
+<li>Specify a sorting function twice, once with sortedness alone and once with sortedness plus permutation. Write the empty-list implementation and explain which specification it satisfies and why the checker accepts it.</li>
+<li>Encode the law <span class="arithmatex">\(h(xs \mathbin{+\!\!+} ys) = h(xs) \oplus h(ys)\)</span> as a contract on a function you wrote, and test it.</li>
+</ol>
+<h3 id="level-3-challenge">Level 3 - Challenge<a class="headerlink" href="#level-3-challenge" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Define <code>Sorted</code> and <code>Perm</code> for lists in Lean 4, Coq, or Dafny. Prove that <code>Perm</code> preserves length, and conclude that a specification containing the permutation clause rules out the empty-list implementation for non-empty inputs.</li>
+<li>Prove the unit inequality <span class="arithmatex">\(x \le g(f(x))\)</span> for a Galois connection between partial orders, and derive that approximation through it loses precision but never introduces unsoundness.</li>
+<li>Find a presheaf on a simple topological space that satisfies the locality axiom but fails the gluing axiom, and prove your claim.</li>
+<li>Let (S, ⊕, ⊗, 0, 1) be a semiring and suppose 1 ⊕ c = 1 for the weight c of every cycle in the graph.<br />
+  a. Prove that after iteration k of Floyd-Warshall, <code>d[i][j]</code> is the ⊕-sum of the weights of all simple paths from i to j with at least one edge and all intermediate vertices in {0, …, k}.<br />
+  b. Prove that, under the same condition, the ⊕-sum over all walks from i to j equals the ⊕-sum over simple paths. (Hint: inserting a cycle of weight c into a path of weight p gives p ⊗ c, and p ⊕ p ⊗ c = p ⊗ (1 ⊕ c))<br />
+  c. Instantiate the result for the Boolean, tropical and counting semirings, and show that it gives the three conditions in the table above.<br />
+  d. Give a graph and a semiring where the condition fails, and show that the simple update returns a wrong finite answer.  </li>
+<li>Design a small PROP whose morphisms represent monoid homomorphisms. List its generators and relations, and compare the <span class="arithmatex">\(n \to 1\)</span> composition with pipeline composition.</li>
+</ol>
+<script id="MathJax-script" src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [["\\(", "\\)"]],
+      displayMath: [["\\[", "\\]"]],
+      processEscapes: true,
+      processEnvironments: true
+    },
+    options: {
+      ignoreHtmlClass: ".*|",
+      processHtmlClass: "arithmatex"
+    }
+  };
+
+  document$.subscribe(() => {
+    MathJax.startup.output.clearCache()
+    MathJax.typesetClear()
+    MathJax.texReset()
+    MathJax.typesetPromise()
+  })
+</script>
+
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>E. W. Dijkstra, <em>The Humble Programmer</em>, Communications of the ACM 15(10), 1972, pp. 850-859.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>K. Claessen and J. Hughes, <em>QuickCheck</em>, ICFP 2000, pp. 268-279, doi:<a href="https://doi.org/10.1145/351240.351266">10.1145/351240.351266</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>HypothesisWorks, <em>Hypothesis</em>, the property-based testing library for Python, <a href="https://hypothesis.readthedocs.io">hypothesis.readthedocs.io</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>G. Klein et al., <em>seL4: Formal Verification of an Operating System Kernel</em>, SOSP 2009, pp. 207-220, doi:<a href="https://doi.org/10.1145/1629575.1629596">10.1145/1629575.1629596</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>F. Dechesne and R. Nederpelt, <em>N.G. de Bruijn (1918-2012) and his Road to Automath, the Earliest Proof Checker</em>, The Mathematical Intelligencer 34, 2012, doi:<a href="https://doi.org/10.1007/s00283-012-9324-x">10.1007/s00283-012-9324-x</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>G. C. Necula, <em>Proof-Carrying Code</em>, POPL 1997, doi:<a href="https://doi.org/10.1145/263699.263712">10.1145/263699.263712</a>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>R. M. McConnell, K. Mehlhorn, S. Näher and V. Schweitzer, <em>Certifying algorithms</em>, Computer Science Review 5, 2011, pp. 119-161, doi:<a href="https://doi.org/10.1016/j.cosrev.2010.09.009">10.1016/j.cosrev.2010.09.009</a>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>C. A. R. Hoare, <em>An Axiomatic Basis for Computer Programming</em>, Communications of the ACM 12(10), 1969, pp. 576-580.&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:9">
+<p>K. R. M. Leino, <em>Dafny: An Automatic Program Verifier for Functional Correctness</em>, LNCS 2010, pp. 348-370, doi:<a href="https://doi.org/10.1007/978-3-642-17511-4_20">10.1007/978-3-642-17511-4_20</a>.&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:10">
+<p>P. Eilers and P. Müller, <em>Nagini: A Static Verifier for Python</em>, LNCS 2018, doi:<a href="https://doi.org/10.1007/978-3-319-96145-3_33">10.1007/978-3-319-96145-3_33</a>.&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:10" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:11">
+<p>Google DeepMind, <em>AI achieves silver-medal standard solving International Mathematical Olympiad problems</em>, July 2024, <a href="https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/">deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level</a>.&#160;<a class="footnote-backref" href="#fnref:11" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:12">
+<p>H. B. Curry, <em>Functionality in Combinatory Logic</em>, Proceedings of the National Academy of Sciences 20(11), 1934, pp. 584-590, doi:<a href="https://doi.org/10.1073/pnas.20.11.584">10.1073/pnas.20.11.584</a>.&#160;<a class="footnote-backref" href="#fnref:12" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:13">
+<p>W. A. Howard, <em>The Formulae-as-Types Notion of Construction</em>, in <em>To H. B. Curry: Essays on Combinatory Logic, Lambda Calculus and Formalism</em>, Academic Press, 1980. The manuscript dates from 1969.&#160;<a class="footnote-backref" href="#fnref:13" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:14">
+<p>J. Lambek, <em>Deductive Systems and Categories III</em>, Lecture Notes in Mathematics, 1972, pp. 57-82, doi:<a href="https://doi.org/10.1007/bfb0073965">10.1007/bfb0073965</a>; and J. Lambek and P. J. Scott, <em>An Introduction to Higher Order Categorical Logic</em>, Cambridge University Press, 1986.&#160;<a class="footnote-backref" href="#fnref:14" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:15">
+<p><em>Lean 4</em>, the proof assistant and programming language, <a href="https://lean-lang.org">lean-lang.org</a>.&#160;<a class="footnote-backref" href="#fnref:15" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:16">
+<p>J. Dean and S. Ghemawat, <em>MapReduce: Simplified Data Processing on Large Clusters</em>, OSDI 2004, USENIX.&#160;<a class="footnote-backref" href="#fnref:16" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:17">
+<p><em>icontract</em>, design by contract for Python, <a href="https://pypi.org/project/icontract/">pypi.org/project/icontract</a>.&#160;<a class="footnote-backref" href="#fnref:17" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:18">
+<p><em>CrossHair</em>, an analysis tool for Python, <a href="https://github.com/pschanely/CrossHair">github.com/pschanely/CrossHair</a>.&#160;<a class="footnote-backref" href="#fnref:18" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:19">
+<p>T. Doumler et al., <em>Do not remove Contracts from C++26</em>, WG21 paper P4433R0, 2026, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4433r0.pdf">open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4433r0.pdf</a>.&#160;<a class="footnote-backref" href="#fnref:19" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:20">
+<p>PEP 316, <em>Programming by Contract for Python</em>, status Deferred, <a href="https://peps.python.org/pep-0316/">peps.python.org/pep-0316</a>.&#160;<a class="footnote-backref" href="#fnref:20" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:21">
+<p>M. Felleisen, R. B. Findler, M. Flatt and S. Krishnamurthi, <em>How to Design Programs: An Introduction to Programming and Computing</em>, MIT Press, 2001.&#160;<a class="footnote-backref" href="#fnref:21" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:22">
+<p>K. R. M. Leino, <em>Program Proofs</em>, MIT Press, 2023.&#160;<a class="footnote-backref" href="#fnref:22" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+<li id="fn:23">
+<p>B. C. Pierce et al., <em>Software Foundations</em>, <a href="https://softwarefoundations.cis.upenn.edu">softwarefoundations.cis.upenn.edu</a>.&#160;<a class="footnote-backref" href="#fnref:23" title="Jump back to footnote 23 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../blockchain/" class="md-footer__link md-footer__link--next" aria-label="Next: Blockchain">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Blockchain
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Raul Ikeda. Licensed under CC BY-NC-ND 4.0.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

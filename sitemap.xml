@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>https://raulikeda.github.io/BookMaterial/</loc>
+      </url>
+      <url>
+        <loc>https://raulikeda.github.io/BookMaterial/abstract-algebra/</loc>
+      </url>
+      <url>
+        <loc>https://raulikeda.github.io/BookMaterial/abstract-algebra/from-tests-to-theorems/</loc>
+      </url>
+      <url>
+        <loc>https://raulikeda.github.io/BookMaterial/blockchain/</loc>
+      </url>
+      <url>
+        <loc>https://raulikeda.github.io/BookMaterial/compiler/</loc>
+      </url>
+      <url>
+        <loc>https://raulikeda.github.io/BookMaterial/computability/</loc>
+      </url>
+      <url>
+        <loc>https://raulikeda.github.io/BookMaterial/computational-thinking/</loc>
+      </url>
+      <url>
+        <loc>https://raulikeda.github.io/BookMaterial/functional-programming/</loc>
+      </url>
+</urlset>
