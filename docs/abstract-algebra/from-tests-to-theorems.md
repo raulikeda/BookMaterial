@@ -24,7 +24,7 @@ Consider a sorting function. Three statements about it differ in what they estab
 2. A property test, in the style of QuickCheck[^2] or Hypothesis[^3], asserts that the output is sorted and is a permutation of the input for many random lists. It checks a sample with good statistical coverage.
 3. A proof asserts that for every list, the output is sorted and is a permutation of the input. It checks the entire universal quantifier.
 
-Formally, the specification is a proposition:
+Formally, the specification is a proposition from First Order Logic:
 
 $$\forall\, xs : \mathrm{List}\ \alpha,\quad \mathrm{Sorted}(\mathrm{sort}\ xs) \;\wedge\; \mathrm{Perm}(\mathrm{sort}\ xs)\ xs$$
 
@@ -161,49 +161,149 @@ def test_homomorphism(a: list[int], b: list[int]) -> None:
 
 The division of labor is the point. The body of `aggregate` is the part a model can generate. The contracts and the homomorphism law are the part a human must state. This is still belief by sampling, not proof: Python's types are not strong enough to carry the theorem. CrossHair analyzes code against contracts through symbolic execution,[^18] and Nagini verifies a subset of the language,[^10] but the full guarantee requires a proof-capable language such as `Lean`, `Dafny`, or `F*`.
 
-The direction is visible in standards work. C++26 admits contracts into the language, with the keyword `contract_assert` and contextual identifiers `pre` and `post`.[^19] Python attempted something similar with PEP 316, whose status remains Deferred.[^20] The usual path: an idea is born as a library, matures, and becomes syntax.
+The direction is visible in standards work. C++ voted contracts (pre, post, contract_assert) into its C++26 draft. After the standard failed an ISO ballot in October 2026, the committee kept contracts in a revised draft, and final approval is still pending.[^19] Python attempted something similar with PEP 316, whose status remains Deferred.[^20] The usual path: an idea is born as a library, matures, and becomes syntax.
 
 ## Structures missing from mainstream languages
-
-Every major turn in programming absorbed a piece of mathematics. Lambda calculus supplied first-class functions. Type theory supplied safety. Monads supplied effects. If writing code has become cheap, the bottleneck becomes the vocabulary used to describe programs. Four structures are mature in mathematics and absent from the grammar of popular languages:
-
+ 
+Every major turn in programming absorbed a piece of mathematics: the lambda calculus gave us first-class functions, type theory gave us safety, monads gave us effects. If writing code has become cheap, the bottleneck becomes the vocabulary we use to describe programs. Four structures are mature in mathematics and absent from the grammar of popular languages.
+ 
 | Structure | What it guarantees | Where it hurts today | Categorical reading |
 | --- | --- | --- | --- |
-| Semiring | One algorithm, many semantics: \((\mathbb{N}, +, \times)\) counts walks, \((\mathbb{R} \cup \{\infty\}, \min, +)\) finds shortest paths, \((\mathbb{B}, \lor, \land)\) decides reachability | Floyd-Warshall, Viterbi, and CYK rewritten by hand for each algebra | Monoid object in a commutative monoidal category |
+| Semiring | One algorithm, many meanings: (𝔹, ∨, ∧) decides reachability, (ℝ ∪ {∞}, min, +) finds shortest paths, (ℕ, +, ×) counts paths in an acyclic graph | Floyd-Warshall, Viterbi and CYK rewritten by hand for each algebra | Monoid object in a commutative monoidal category |
 | Sheaf | Local data that agree on overlaps glue uniquely into a global state | Consistency in distributed systems, sensor and database fusion | Contravariant functor with a gluing axiom |
-| Operad, cooperad, PROP | \(n \to 1\) composition, \(1 \to n\) decomposition, and \(n \to m\) circuits, independent of plugging order | Pipelines and components with interfaces checked at runtime | Multicategories and symmetric monoidal categories |
-| Galois connection | Approximation that loses precision but never lies | Static analysis, abstract interpretation, morphology | Adjunction between partial orders |
-
-Picture the semiring as a statement rather than a library:
-
+| Operad, cooperad, PROP | n→1 composition, 1→n decomposition and n→m circuits, independent of plugging order | Pipelines and components with interfaces checked at runtime | Multicategories and symmetric monoidal categories |
+| Galois connection | Approximation that loses precision but never lies | Static analysis, abstract interpretation, morphology (erosion and dilation) | Adjunction between partial orders |
+ 
+### One algorithm, three semirings
+ 
+Imagine a language where a semiring is a declaration the compiler checks, and a block can say which semiring `+` and `*` mean inside it.
+ 
 ```python
-# hypothetical syntax, not a real language
-def floyd_warshall(n, edges, add, mul, zero):
-    d = [[zero] * n for _ in range(n)]
-    for i in range(n):
-        d[i][i] = zero
-    for i, j, w in edges:
-        d[i][j] = add(d[i][j], w)
+# hypothetical syntax: this is not valid Python
+ 
+semiring Tropical over float:
+    add  = min
+    mul  = lambda a, b: a + b
+    zero = float("inf")
+    one  = 0.0
+    idempotent                  # a + a == a, checked when the declaration compiles
+ 
+semiring Boolean over bool:
+    add  = lambda a, b: a or b
+    mul  = lambda a, b: a and b
+    zero = False
+    one  = True
+    idempotent
+ 
+semiring Counting over int:
+    add  = lambda a, b: a + b
+    mul  = lambda a, b: a * b
+    zero = 0
+    one  = 1                    # not idempotent: 1 + 1 != 1
+ 
+def floyd_warshall(n, edges, S):
+    with semiring(S):           # inside the block: + is S.add, * is S.mul, 0 is S.zero
+        d = [[0] * n for _ in range(n)]
+        for u, v, w in edges:
+            d[u][v] += w
+        for k in range(n):
+            for i in range(n):
+                for j in range(n):
+                    d[i][j] += d[i][k] * d[k][j]
+    return d
+ 
+tropical = floyd_warshall(3, [(0, 1, 2), (1, 2, 3), (0, 2, 10)], Tropical)
+# tropical[0][2] == 5
+ 
+boolean = floyd_warshall(3, [(0, 1, True), (1, 2, True), (0, 2, True)], Boolean)
+# boolean[0] == [False, True, True]
+ 
+counting = floyd_warshall(3, [(0, 1, 1), (1, 2, 1), (0, 2, 1)], Counting)
+# counting[0] == [0, 1, 2]
+```
+ 
+The weight of a path is the product (⊗) of its edge weights, and `d[i][j]` ends up as the sum (⊕) of the weights of the paths from `i` to `j`. The same three loops find the shortest distance, decide reachability or count paths, depending only on `S`.
+ 
+Notice that `d` starts at `zero` everywhere, including the diagonal. The function computes paths with **at least one edge**. That is why `boolean[0][0]` is `False`: there is no cycle through vertex 0. The `one` field is still part of every semiring, because the laws and the correctness condition below need it.
+ 
+The `with semiring(S)` block does two jobs. It rewrites `+` and `*` into `S.add` and `S.mul` inside its scope, and it refuses to run unless `S` was declared as a semiring whose laws (associativity, commutativity of ⊕, distributivity, neutral and absorbing elements) have been proved or at least property-tested.
+ 
+### When the simple update is correct
+ 
+The three loops above are not correct for every semiring on every graph. The general update, for an arbitrary closed semiring, has a star in the middle:
+ 
+```text
+d[i][j] ⊕= d[i][k] ⊗ d[k][k]* ⊗ d[k][j]      where   a* = 1 ⊕ a ⊕ a² ⊕ a³ ⊕ …
+```
+ 
+The star accounts for going around cycles through `k` any number of times. The simple update is the special case `d[k][k]* = 1`, and that holds exactly when cycles add nothing:
+ 
+> **Condition.** For the weight c of every cycle in the graph, 1 ⊕ c = 1.
+ 
+If 1 ⊕ c = 1, then 1 ⊕ c ⊕ c² = 1 ⊕ c(1 ⊕ c) = 1 ⊕ c = 1, and by induction every partial sum of c* is 1. Instantiated in our three semirings:
+ 
+| Semiring | 1 ⊕ c = 1 means | So the simple loop is correct when |
+| --- | --- | --- |
+| Boolean | `True or c == True` | always |
+| Tropical | `min(0, c) == 0`, that is c ≥ 0 | there is no negative cycle |
+| Counting | `1 + c == 1`, that is c = 0 | there is no cycle at all |
+ 
+When the condition fails, the function does not crash. It returns a wrong answer. With edges 0→1, 1→0 and 1→2, the counting version returns `d[0][2] == 2`, but there are infinitely many walks from 0 to 2, since you can go around 0↔1 as often as you like. With a negative cycle, the tropical version returns finite distances when the true answer is −∞.
+ 
+This is the theorem architect's point in miniature. The condition belongs in the specification, not in a comment:
+ 
+```python
+# hypothetical syntax
+def floyd_warshall(n, edges, S)
+    requires forall c in cycles(edges): S.one + weight(c, S) == S.one
+    ensures  forall i, j: result[i][j] == sum(S, weight(p, S) for p in paths(i, j, edges)):
+    ...
+```
+ 
+Discharging that `requires` clause is real work: for the tropical semiring it is negative-cycle detection, which is what Bellman-Ford does. The compiler should demand it before accepting `floyd_warshall(n, edges, Counting)` on a graph it cannot show to be acyclic.
+ 
+### What you can write today
+ 
+Python cannot rebind `+` and `*` for a block, because an operator's meaning comes from the types of its operands, not from where the code sits. You can still pass the semiring as a value and write the operations by hand:
+ 
+```python
+from dataclasses import dataclass
+from typing import Callable, Generic, TypeVar
+import operator as op
+ 
+T = TypeVar("T")
+ 
+@dataclass(frozen=True)
+class Semiring(Generic[T]):
+    add: Callable[[T, T], T]
+    mul: Callable[[T, T], T]
+    zero: T
+    one: T
+ 
+TROPICAL = Semiring(min, op.add, float("inf"), 0.0)
+BOOLEAN = Semiring(op.or_, op.and_, False, True)
+COUNTING = Semiring(op.add, op.mul, 0, 1)
+ 
+def floyd_warshall(n, edges, S):
+    d = [[S.zero] * n for _ in range(n)]
+    for u, v, w in edges:
+        d[u][v] = S.add(d[u][v], w)
     for k in range(n):
         for i in range(n):
             for j in range(n):
-                d[i][j] = add(d[i][j], mul(d[i][k], d[k][j]))
+                d[i][j] = S.add(d[i][j], S.mul(d[i][k], d[k][j]))
     return d
-
-tropical = floyd_warshall(3, [(0, 1, 2), (1, 2, 3), (0, 2, 10)],
-                          min, lambda a, b: a + b, float("inf"))
-# tropical[0][2] == 5
-
-boolean = floyd_warshall(3, [(0, 1, True), (1, 2, True), (0, 2, True)],
-                         lambda a, b: a or b, lambda a, b: a and b, False)
-# boolean[0] == [False, True, True]
-
-counting = floyd_warshall(3, [(0, 1, 1), (1, 2, 1), (0, 2, 1)],
-                          lambda a, b: a + b, lambda a, b: a * b, 0)
-# counting[0] == [0, 1, 2]
+ 
+tropical = floyd_warshall(3, [(0, 1, 2), (1, 2, 3), (0, 2, 10)], TROPICAL)
+boolean = floyd_warshall(3, [(0, 1, True), (1, 2, True), (0, 2, True)], BOOLEAN)
+counting = floyd_warshall(3, [(0, 1, 1), (1, 2, 1), (0, 2, 1)], COUNTING)
+ 
+assert tropical[0][2] == 5
+assert boolean[0] == [False, True, True]
+assert counting[0] == [0, 1, 2]
 ```
-
-The same loop computes shortest paths, transitive closure, or walk counts depending only on the semiring passed to it. A language with semiring abstractions in the grammar would demand a proof, or at least a property test, that the laws hold before accepting the declaration.
+ 
+It works, and it is the same idea as an OCaml functor receiving a semiring module. What it cannot do is the second job: nothing stops you from building a `Semiring` whose `add` is not associative, and nothing checks the cycle condition before the loop runs. In the language we imagined, both would be compile-time obligations.
 
 All four structures are categorical at bottom. That is not a coincidence. Category theory supplies the common language, and together with type theory it is the natural foundation for the next generation of programming languages. Later pages in this section treat each structure.
 
@@ -247,7 +347,11 @@ The bottleneck in software has moved. When code is cheap, value concentrates in 
 1. Define `Sorted` and `Perm` for lists in Lean 4, Coq, or Dafny. Prove that `Perm` preserves length, and conclude that a specification containing the permutation clause rules out the empty-list implementation for non-empty inputs.
 2. Prove the unit inequality \(x \le g(f(x))\) for a Galois connection between partial orders, and derive that approximation through it loses precision but never introduces unsoundness.
 3. Find a presheaf on a simple topological space that satisfies the locality axiom but fails the gluing axiom, and prove your claim.
-4. Prove that Floyd-Warshall over the tropical semiring computes correct shortest-path distances for every graph with non-negative edge weights.
+4. Let (S, ⊕, ⊗, 0, 1) be a semiring and suppose 1 ⊕ c = 1 for the weight c of every cycle in the graph.  
+  a. Prove that after iteration k of Floyd-Warshall, `d[i][j]` is the ⊕-sum of the weights of all simple paths from i to j with at least one edge and all intermediate vertices in {0, …, k}.  
+  b. Prove that, under the same condition, the ⊕-sum over all walks from i to j equals the ⊕-sum over simple paths. (Hint: inserting a cycle of weight c into a path of weight p gives p ⊗ c, and p ⊕ p ⊗ c = p ⊗ (1 ⊕ c))  
+  c. Instantiate the result for the Boolean, tropical and counting semirings, and show that it gives the three conditions in the table above.  
+  d. Give a graph and a semiring where the condition fails, and show that the simple update returns a wrong finite answer.  
 5. Design a small PROP whose morphisms represent monoid homomorphisms. List its generators and relations, and compare the \(n \to 1\) composition with pipeline composition.
 
 [^1]: E. W. Dijkstra, *The Humble Programmer*, Communications of the ACM 15(10), 1972, pp. 850-859.
